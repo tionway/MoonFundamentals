@@ -10,9 +10,22 @@ pub fn format_yuan(@bigint.BigInt) -> String
 
 pub fn parse_yuan(String) -> @bigint.BigInt?
 
+pub fn reporting_quarter(String) -> String?
+
 // Errors
 
 // Types and methods
+pub(all) struct Query {
+  query_id : String
+  issuer_id : String
+  target_period : String
+  cutoff : String
+  policy : String
+  metric : String
+  measure : String
+}
+pub fn Query::period_end(Self) -> String?
+pub fn Query::validate(Self) -> Result[Unit, String]
 
 // Type aliases
 
