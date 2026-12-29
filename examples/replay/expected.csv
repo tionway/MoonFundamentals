@@ -1,0 +1,8 @@
+query_id,amount_yuan,status
+after,31.00,OK
+before,35.00,OK
+book,1000.00,OK
+gap,,MISSING_PREDECESSOR
+mixed,,INCOMPATIBLE_BASIS
+published,31.00,OK
+unknown,,UNKNOWN_TIME

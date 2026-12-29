@@ -1,0 +1,8 @@
+query_id,issuer_id,target_period,cutoff,policy,metric,measure
+book,DEMO,latest,2024-05-31T15:30:00+08:00,strict,book_equity,POINT
+before,DEMO,latest,2024-05-31T16:14:59+08:00,strict,net_income,TTM
+after,DEMO,latest,2024-05-31T16:15:00+08:00,strict,net_income,TTM
+published,DEMO,latest,2024-05-31T15:30:00+08:00,published,net_income,TTM
+unknown,MIX,2024Q3,2024-10-26T15:30:00+08:00,strict,revenue,QUARTER
+mixed,MIX,2024Q3,2024-10-26,prior_disclosure_day,revenue,QUARTER
+gap,GAP,2024Q3,2024-10-26,prior_disclosure_day,revenue,QUARTER
