@@ -19,6 +19,11 @@ pub fn reporting_quarter(String) -> String?
 // Errors
 
 // Types and methods
+type Ledger
+pub fn Ledger::from_csv(String) -> Result[Self, String]
+pub fn Ledger::report_count(Self) -> Int32
+pub fn Ledger::source(Self, Query) -> Result[Source, String]
+
 pub(all) struct Query {
   query_id : String
   issuer_id : String
@@ -30,6 +35,18 @@ pub(all) struct Query {
 }
 pub fn Query::period_end(Self) -> String?
 pub fn Query::validate(Self) -> Result[Unit, String]
+
+pub struct Source {
+  report_id : String
+  period : String
+  revision : Int32
+  kind : String
+  basis_id : String
+  fen : @bigint.BigInt
+  published_at : String
+  received_at : String
+  available_at : String
+}
 
 // Type aliases
 
