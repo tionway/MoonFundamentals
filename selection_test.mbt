@@ -96,3 +96,38 @@ test "report validation rejects malformed amounts, dates, identifiers and metada
     )
   }
 }
+
+///|
+test "invalid timestamps are structural errors, missing receipt is an observation error" {
+  for
+    bad in [
+      first.replace(old="08:30:00+08:00", new="08:30:00"),
+      first.replace(old="08:31:00", new="08:90:00"),
+    ] {
+    assert_true(
+      @moonfundamentals.Ledger::from_csv(reports_header + bad) is Err(_),
+    )
+  }
+  let missing = first
+    .replace(old="2024-04-26T08:31:00+08:00", new="")
+    .replace(old="f1", new="alternate")
+  for rows in [first + missing, missing + first] {
+    guard @moonfundamentals.Ledger::from_csv(reports_header + rows) is Ok(db) else {
+      fail("bad fixture")
+    }
+    assert_true(db.source(may) is Err("UNKNOWN_TIME"))
+  }
+}
+
+///|
+test "lower revision arriving after the correction does not overwrite it" {
+  let late = first.replace(old="2024-04-26T08:31", new="2024-06-01T08:31")
+  guard @moonfundamentals.Ledger::from_csv(reports_header + next + late)
+    is Ok(db) else {
+    fail("bad fixture")
+  }
+  assert_true(
+    db.source({ ..may, cutoff: "2024-06-01T08:31:00+08:00", })
+    is Ok({ report_id: "f2", .. }),
+  )
+}

@@ -42,10 +42,7 @@ pub fn reconstruct(
   let policies : Map[String, Int32] = Map([])
   for q in batch {
     policies[q.policy] = policies.get_or_default(q.policy, 0) + 1
-    let out = match db.lookup(q) {
-      Ok(out) => out
-      Err(msg) => return Err(q.query_id + ": " + msg)
-    }
+    let out = db.evaluate(q)
     let value = match out.fen {
       Some(amount) => format_yuan(amount)
       None => {

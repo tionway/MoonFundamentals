@@ -31,7 +31,7 @@ fn rejected(
 
 ///|
 /// Read one point/quarter, adding its inputs to the evidence trail. Never
-/// substitute a single-quarter predecessor for a cumulative operand after H1.
+/// substitute a single-quarter predecessor for a cumulative operand, even in a Q2 calculation.
 fn Ledger::append_component(
   self : Ledger,
   query : Query,
@@ -96,6 +96,12 @@ pub fn Ledger::lookup(
   if query.validate() is Err(message) {
     return Err(message)
   }
+  Ok(self.evaluate(query))
+}
+
+///|
+/// Only called after Query::validate, including when reading CSV batches.
+fn Ledger::evaluate(self : Ledger, query : Query) -> Observation {
   let evidence = []
   let end = match parse_quarter(query.target_period) {
     Some(id) => id
@@ -103,9 +109,7 @@ pub fn Ledger::lookup(
       match self.select_filing(query, None) {
         Ok((f, _)) => f.period
         Err(code) =>
-          return Ok(
-            rejected("", code, "cannot resolve latest filing", evidence),
-          )
+          return rejected("", code, "cannot resolve latest filing", evidence)
       }
   }
   let period = quarter_label(end)
@@ -113,12 +117,10 @@ pub fn Ledger::lookup(
   for offset in 0..<width {
     let id = end - offset
     if id < 4 {
-      return Ok(
-        rejected(period, "GAP_IN_TTM", "window before 0001Q1", evidence),
-      )
+      return rejected(period, "GAP_IN_TTM", "window before 0001Q1", evidence)
     }
     if self.append_component(query, id, evidence) is Err((code, detail)) {
-      return Ok(rejected(period, code, detail, evidence))
+      return rejected(period, code, detail, evidence)
     }
   }
   let mut total = 0N
@@ -139,5 +141,5 @@ pub fn Ledger::lookup(
   } else {
     "OK"
   }
-  Ok({ period, status, fen: Some(total), available_at, evidence, detail: "", })
+  { period, status, fen: Some(total), available_at, evidence, detail: "", }
 }

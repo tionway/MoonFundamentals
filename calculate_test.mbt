@@ -112,3 +112,64 @@ test "point-in-time amounts are read unchanged, blank does not mean zero" {
     assert_true(o.fen == expected)
   }
 }
+
+///|
+test "Q2 through next Q1 TTM uses the prior Q1 as a fifth input period" {
+  let fresh = "\nA02,2025-03-31,net_income,YTD,55,g,1,new,2025-04-23,"
+  let target : @moonfundamentals.Query = { ..quarterly, measure: "TTM", }
+  guard @moonfundamentals.Ledger::from_csv(reports_header + annual + fresh)
+    is Ok(db) else {
+    fail("bad fixture")
+  }
+  guard db.lookup(target) is Ok(o) else { fail("bad query") }
+  assert_true(o.fen == Some(55500N))
+  assert_eq(o.period, "2025Q1")
+  assert_eq(o.evidence.map(x => x.source.report_id), [
+    "new", "q4", "q3", "q3", "q2", "q2", "q1",
+  ])
+  let changed = fresh.replace(old="55,g", new="55,other")
+  guard @moonfundamentals.Ledger::from_csv(reports_header + annual + changed)
+    is Ok(other) else {
+    fail("bad fixture")
+  }
+  assert_true(
+    other.lookup(target) is Ok({ status: "INCOMPATIBLE_BASIS", fen: None, .. }),
+  )
+}
+
+///|
+test "unknown time of the preceding operand blocks a difference" {
+  let data =
+    #|A02,2024-03-31,net_income,YTD,12,b,1,r1,2024-04-01T12:00:00+08:00,
+    #|A02,2024-06-30,net_income,YTD,15,b,1,r2,2024-07-30T12:00:00+08:00,2024-07-30T12:00:01+08:00
+  let q : @moonfundamentals.Query = {
+    ..quarterly,
+    policy: "strict",
+    cutoff: "2024-08-01T00:00:00+08:00",
+  }
+  guard @moonfundamentals.Ledger::from_csv(reports_header + data) is Ok(db) else {
+    fail("bad fixture")
+  }
+  assert_true(db.lookup(q) is Ok({ status: "UNKNOWN_TIME", fen: None, .. }))
+  assert_true(
+    db.lookup({ ..q, policy: "published", }) is Ok({ fen: Some(300N), .. }),
+  )
+  assert_true(
+    db.lookup({ ..q, issuer_id: "absent", })
+    is Ok({ status: "NOT_VISIBLE", .. }),
+  )
+  assert_true(db.lookup({ ..q, query_id: "!", }) is Err(_))
+  assert_true(db.source({ ..q, policy: "unknown", }) is Err(_))
+}
+
+///|
+test "the first possible report cannot create a four-quarter history" {
+  let data = "A02,0001-03-31,net_income,YTD,1,g,1,old,0001-04-01,"
+  guard @moonfundamentals.Ledger::from_csv(reports_header + data) is Ok(db) else {
+    fail("bad fixture")
+  }
+  assert_true(
+    db.lookup({ ..quarterly, measure: "TTM", })
+    is Ok({ status: "GAP_IN_TTM", .. }),
+  )
+}
