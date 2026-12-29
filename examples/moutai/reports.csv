@@ -1,0 +1,5 @@
+issuer_id,period_end,metric,kind,amount,basis_id,revision,report_id,published_at,received_at
+600519.SH,2024-03-31,revenue,YTD,45775517043.29,mt24,1,mt-2024Q1-v1,2024-04-27,
+600519.SH,2024-06-30,revenue,YTD,81930977667.75,mt24,1,mt-2024Q2-v1,2024-08-09,
+600519.SH,2024-09-30,revenue,YTD,120776131874.69,mt24,1,mt-2024Q3-v1,2024-10-26,
+600519.SH,2024-12-31,revenue,YTD,170899152276.34,mt24,1,mt-2024Q4-v1,2025-04-03,

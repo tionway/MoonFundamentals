@@ -1,0 +1,3 @@
+query_id,issuer_id,target_period,cutoff,policy,metric,measure
+before,300376.SZ,2023Q3,2023-11-01,prior_disclosure_day,adjusted_parent_profit,QUARTER
+after,300376.SZ,2023Q3,2024-05-10,prior_disclosure_day,adjusted_parent_profit,QUARTER

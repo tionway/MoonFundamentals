@@ -1,0 +1,6 @@
+query_id,issuer_id,target_period,cutoff,policy,metric,measure
+q1,600519.SH,2024Q1,2024-05-06,prior_disclosure_day,revenue,QUARTER
+q2,600519.SH,2024Q2,2024-08-12,prior_disclosure_day,revenue,QUARTER
+q3,600519.SH,2024Q3,2024-10-28,prior_disclosure_day,revenue,QUARTER
+q4,600519.SH,2024Q4,2025-04-07,prior_disclosure_day,revenue,QUARTER
+ttm,600519.SH,2024Q4,2025-04-07,prior_disclosure_day,revenue,TTM
