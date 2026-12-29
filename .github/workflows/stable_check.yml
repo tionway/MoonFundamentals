@@ -5,7 +5,11 @@ permissions:
 
 jobs:
   library:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
@@ -15,3 +19,9 @@ jobs:
       - run: moon test --target all
       - run: moon test --target all --release
       - run: moon info && moon fmt && git diff --exit-code
+      - name: Replay public filings and intentional refusals
+        run: sh tests/acceptance.sh
+      - name: Compare with known quarterly values before and after revisions
+        run: python3 tests/differential.py --binary _build/native/release/build/cmd/main/main.exe
+      - name: Install the local archive in an isolated workspace
+        run: sh tests/consumer.sh

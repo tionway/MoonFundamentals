@@ -1,0 +1,15 @@
+# Keep the archive installable and the examples runnable.
+_build/
+target/
+.git/
+.github/
+.githooks/
+.mooncakes/
+.moonagent/
+__pycache__/
+*.pyc
+.DS_Store
+/outputs/
+AGENTS.md
+.env
+.env.*
