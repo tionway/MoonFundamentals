@@ -48,7 +48,7 @@ fn Ledger::append_component(
     }
     Ok(pair) => pair
   }
-  let x = match read_source(filing, time, query.metric) {
+  let x = match read_source(filing, time, query) {
     Err(code) =>
       return Err((code, "check " + filing.id + " for " + query.metric))
     Ok(value) => value
@@ -67,7 +67,7 @@ fn Ledger::append_component(
     Err(code) => return Err((code, "cannot select cumulative " + previous))
     Ok(pair) => pair
   }
-  let y = match read_source(prev, at, query.metric) {
+  let y = match read_source(prev, at, query) {
     Err(code) =>
       return Err(
         (code, "check predecessor " + prev.id + " for " + query.metric),

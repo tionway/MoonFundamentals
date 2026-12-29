@@ -100,12 +100,12 @@ fn Ledger::select_filing(
 fn read_source(
   f : Filing,
   at : String,
-  metric : String,
+  query : Query,
 ) -> Result[Source, String] {
-  guard f.fields.get(metric) is Some(x) && x.amount is Some(fen) else {
+  guard f.fields.get(query.metric) is Some(x) && x.amount is Some(fen) else {
     return Err("MISSING_FIELD")
   }
-  guard (metric == "book_equity") == (x.kind == "POINT") else {
+  guard (query.metric == "book_equity") == (x.kind == "POINT") else {
     return Err("UNSUPPORTED_KIND")
   }
   Ok({
@@ -116,7 +116,11 @@ fn read_source(
     basis_id: x.basis,
     fen,
     published_at: f.published,
-    received_at: f.received,
+    received_at: if query.policy == "strict" {
+      f.received
+    } else {
+      ""
+    },
     available_at: at,
   })
 }
@@ -129,6 +133,6 @@ pub fn Ledger::source(self : Ledger, query : Query) -> Result[Source, String] {
   }
   match self.select_filing(query, parse_quarter(query.target_period)) {
     Err(code) => Err(code)
-    Ok((f, at)) => read_source(f, at, query.metric)
+    Ok((f, at)) => read_source(f, at, query)
   }
 }

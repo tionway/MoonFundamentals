@@ -1,3 +1,4 @@
 import {
   "moonbitlang/core/encoding/csv",
+  "moonbitlang/core/json",
 }

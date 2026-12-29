@@ -14,11 +14,21 @@ pub fn queries_from_csv(String) -> Result[Array[Query], String]
 
 pub fn queries_to_csv(ArrayView[Query]) -> String
 
+pub fn reconstruct(String, String) -> Result[Exports, String]
+
 pub fn reporting_quarter(String) -> String?
 
 // Errors
 
 // Types and methods
+pub(all) struct Exports {
+  values : String
+  evidence : String
+  diagnostics : String
+  manifest : String
+  failures : Int32
+}
+
 type Ledger
 pub fn Ledger::from_csv(String) -> Result[Self, String]
 pub fn Ledger::lookup(Self, Query) -> Result[Observation, String]
