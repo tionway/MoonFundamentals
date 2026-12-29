@@ -1,5 +1,7 @@
 # MoonFundamentals
 
+[![GitHub Actions](https://github.com/tionway/MoonFundamentals/actions/workflows/stable_check.yml/badge.svg?branch=main)](https://github.com/tionway/MoonFundamentals/actions/workflows/stable_check.yml)
+
 用 MoonBit 从带历史版本的 A 股合并报表重建单季流量、连续四季度合计（TTM）和期末归母净资产。每个结果都列出用了哪些公告、取了哪一版、何时可用以及每一项的加减方向。
 
 例如，查询易事特的 **2023 年第三季度扣非归母净利润**，用原半年报和三季报可得 **101,477,554.74 元**。到 2024 年两份更正稿披露后，重算同一季度得到 **129,809,545.57 元**。这两次计算的目标季度相同，研究截点不同。[查看原始披露、修订稿与验算表](examples/SOURCES.md)
@@ -8,7 +10,14 @@
 
 ## 三分钟复现
 
-在仓库根目录运行。使用含 `core/encoding/csv`、`core/async/fs` 的 MoonBit 工具链和可用的 Native C 编译器。本地验证版本为 `moon 0.1.20261218`，`moonc v1.0.0-rc3+59b6157b9`。依赖只来自工具链核心库。演示不需要 Python、网络、行情账号或其他项目。
+首次使用时，先克隆仓库并进入项目目录。
+
+```sh
+git clone https://github.com/tionway/MoonFundamentals.git
+cd MoonFundamentals
+```
+
+使用含 `core/encoding/csv`、`core/async/fs` 的 MoonBit 工具链和可用的 Native C 编译器。本地验证版本为 `moon 0.1.20261218`，`moonc v1.0.0-rc3+59b6157b9`。依赖只来自工具链核心库。源码和工具链就绪后，演示不需要 Python、网络、行情账号或其他项目。
 
 ```sh
 moon version --all
@@ -99,7 +108,7 @@ sales,DEMO,2024Q2,2024-08-01T15:30:00+08:00,strict,revenue,QUARTER
 
 ## 在 MoonBit 中调用
 
-核心包支持 wasm、wasm-gc、js 和 native，命令行工具只在 Native 构建。当前模块路径是 `tionway/moonfundamentals`。可从源码离线接入。新建一个与本仓库并列的消费项目，在两者的父目录中用 `moon work init hackthon_2701 consumer` 建立本地工作区，或将它们加入已有的工作区。在消费项目的 `moon.mod` 中声明依赖，`moon.pkg` 中导入同名包。可运行的完整演示见 [tests/consumer.sh](tests/consumer.sh)，它从本地打包产物开始验证，无需注册表账号。
+核心包支持 wasm、wasm-gc、js 和 native，命令行工具只在 Native 构建。当前模块路径是 `tionway/moonfundamentals`。可从源码离线接入。新建一个与本仓库并列的消费项目，在两者的父目录中用 `moon work init MoonFundamentals consumer` 建立本地工作区（目录名按实际路径调整），或将它们加入已有的工作区。在消费项目的 `moon.mod` 中声明依赖，`moon.pkg` 中导入同名包。可运行的完整演示见 [tests/consumer.sh](tests/consumer.sh)，它从本地打包产物开始验证，无需注册表账号。
 
 ```moon.mod
 import {

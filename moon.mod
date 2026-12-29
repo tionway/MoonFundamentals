@@ -4,6 +4,8 @@ version = "0.1.0"
 
 readme = "README.mbt.md"
 
+repository = "https://github.com/tionway/MoonFundamentals"
+
 license = "Apache-2.0"
 
 keywords = [ "finance", "point-in-time", "quarterly", "fundamentals" ]
