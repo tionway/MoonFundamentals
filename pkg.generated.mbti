@@ -21,8 +21,24 @@ pub fn reporting_quarter(String) -> String?
 // Types and methods
 type Ledger
 pub fn Ledger::from_csv(String) -> Result[Self, String]
+pub fn Ledger::lookup(Self, Query) -> Result[Observation, String]
 pub fn Ledger::report_count(Self) -> Int32
 pub fn Ledger::source(Self, Query) -> Result[Source, String]
+
+pub struct Observation {
+  period : String
+  status : String
+  fen : @bigint.BigInt?
+  available_at : String
+  evidence : Array[Operand]
+  detail : String
+}
+
+pub struct Operand {
+  component : String
+  operation : String
+  source : Source
+}
 
 pub(all) struct Query {
   query_id : String
