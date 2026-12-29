@@ -1,0 +1,18 @@
+import {
+  "tionway/moonfundamentals" @lib,
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/encoding/hex",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+
+supported_targets = "-all+native"
+
+pkgtype(kind: "executable")
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/test",
+} for "wbtest"
