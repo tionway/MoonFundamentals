@@ -6,7 +6,7 @@
 
 例如，查询易事特的 **2023 年第三季度扣非归母净利润**，用原半年报和三季报可得 **101,477,554.74 元**。到 2024 年两份更正稿披露后，重算同一季度得到 **129,809,545.57 元**。这两次计算的目标季度相同，研究截点不同。[查看原始披露、修订稿与验算表](examples/SOURCES.md)
 
-[数据格式和诊断码](docs/contract.md) · [公开 API](src/pkg.generated.mbti) · [测试与复现](docs/verification.md) · [Apache-2.0](LICENSE)
+[数据格式和诊断码](docs/contract.md) · [公开 API](src/pkg.generated.mbti) · [测试与复现](docs/verification.md) · [MIT](LICENSE)
 
 ## 三分钟复现
 
@@ -185,4 +185,4 @@ test "distinguish missing history from a real zero" {
 
 v0.1 处理经标准化的单一数据来源、自然年度、合并定期报告和完整更正版本。调用者须保留历史版本、核实可比性并提供正确的时间证据。若供应商已覆盖历史值，工具无法推回丢失的原始报告。当前版本在内存中处理文件，不含 PDF 解析、行情下载、业绩预告、汇率换算或交易逻辑。
 
-代码采用 Apache-2.0。项目使用 MoonBit 核心库，AI 参与实现、测试和文档。设计参考与原始数据出处见[验证说明](docs/verification.md)及[样例清单](examples/SOURCES.md)。
+代码采用 MIT。项目使用 MoonBit 核心库，AI 参与实现、测试和文档。设计参考与原始数据出处见[验证说明](docs/verification.md)及[样例清单](examples/SOURCES.md)。
