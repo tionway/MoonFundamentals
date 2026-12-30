@@ -15,7 +15,9 @@ moon fmt
 git diff --exit-code
 ```
 
-核心包包含黑盒、白盒与两个 README 测试。Native 额外包含文件与参数测试。`moon test --outline` 可列出测试名称。只跑 CLI 的 4 条白盒测试不足以验证实际进程的返回码，请继续执行下一步。
+核心包位于 [src/](../src/)，[Native CLI](../src/cmd/main/) 独立成包。源码目录改变后，模块的导入名和构建产物的相对路径保持不变。用 `moon run src/cmd/main --target native -- --help` 检查命令行入口。
+
+核心包包含黑盒、白盒与两个 README 测试。[src/README.mbt.md](../src/README.mbt.md) 是指向根目录文档的符号链接，让示例随核心包参与测试。请在支持符号链接的文件系统上检出，修改文档时只需编辑根目录的 `README.mbt.md`。Native 额外包含文件与参数测试。`moon test --outline` 可列出测试名称。只跑 CLI 的 4 条白盒测试不足以验证实际进程的返回码，请继续执行下一步。
 
 ## 2. 用户路径与真实披露
 
@@ -23,7 +25,7 @@ git diff --exit-code
 sh tests/acceptance.sh
 ```
 
-[验收脚本](../tests/acceptance.sh) 构建 Native 发布模式的可执行文件，在新临时目录离线检查 14 个示例查询。逐项比较 `query_id,amount_yuan,status`，核实修订前后两条来源、TTM 的七个加减项和三项预期诊断。脚本同时验证严格模式写完后退出、拒绝覆盖已有目录、错误表头和非法 UTF-8 不产生结果目录。退出时只清理本次临时目录。
+[验收脚本](../tests/acceptance.sh) 先核实 README 用例已进入测试清单，再构建 Native 发布模式的可执行文件，在新临时目录离线检查 14 个示例查询。逐项比较 `query_id,amount_yuan,status`，核实修订前后两条来源、TTM 的七个加减项和三项预期诊断。脚本同时验证严格模式写完后退出、拒绝覆盖已有目录、错误表头和非法 UTF-8 不产生结果目录。退出时只清理本次临时目录。
 
 独立答案保存在各场景的 `expected.csv`。真实样例采用公司直接披露的单季数值，计算输入只有累计数。[查阅原始材料和使用范围](../examples/SOURCES.md)。故意拒算的三项来自合成数据，避免让实际披露文件承担没有证据的时间假设。
 
@@ -56,7 +58,7 @@ moon package --list
 sh tests/consumer.sh
 ```
 
-[消费项目检查](../tests/consumer.sh) 需要 `unzip`。脚本打包后解压至临时目录，在旁边新建一个空消费模块，通过本地 MoonBit workspace 导入归档中的公开 API，检查负数季度差分、来源记录和批处理。这里验证的是本地归档。正式发布前应确认命名空间和仓库地址，再做注册表预检。上架后还要从新目录通过注册表安装指定版本并重复调用。[MoonBit 打包说明](https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html) · [发布命令](https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html)
+[消费项目检查](../tests/consumer.sh) 需要 `unzip`。脚本打包后解压至临时目录，核对源码路径、文档和两份 API 摘要，并在旁边新建一个空消费模块，通过本地 MoonBit workspace 导入归档中的公开 API，检查负数季度差分、来源记录和批处理。这里验证的是本地归档。正式发布前应确认命名空间和仓库地址，再做注册表预检。上架后还要从新目录通过注册表安装指定版本并重复调用。[MoonBit 打包说明](https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html) · [发布命令](https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html)
 
 ## 5. 设计参考和维护边界
 

@@ -19,7 +19,9 @@ jobs:
       - run: moon test --target all
       - run: moon test --target all --release
       - run: moon info && moon fmt && git diff --exit-code
-      - name: Replay public filings and intentional refusals
+      - name: Verify the documented Native entry point
+        run: moon run src/cmd/main --target native -- --help
+      - name: Verify README test discovery, public filings and intentional refusals
         run: sh tests/acceptance.sh
       - name: Compare with known quarterly values before and after revisions
         run: python3 tests/differential.py --binary _build/native/release/build/cmd/main/main.exe

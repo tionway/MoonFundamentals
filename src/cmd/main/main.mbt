@@ -1,7 +1,7 @@
 ///|
 let usage : String =
   #|Usage
-  #|  moon run cmd/main --target native -- reconstruct --reports FILE --queries FILE --out DIR [--strict]
+  #|  moon run src/cmd/main --target native -- reconstruct --reports FILE --queries FILE --out DIR [--strict]
   #|
   #|Read two UTF-8 CSV files. DIR must be new and its parent must exist.
   #|Write values.csv, evidence.csv, diagnostics.csv and manifest.json.

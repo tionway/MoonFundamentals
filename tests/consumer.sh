@@ -6,7 +6,16 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 moon package
 unzip -q _build/publish/tionway-moonfundamentals-0.1.0.zip -d "$tmp/library"
+# Match the packaged interfaces against the exact ones under test.
+for path in src/pkg.generated.mbti src/cmd/main/pkg.generated.mbti; do
+  cmp "$path" "$tmp/library/$path"
+done
 cd "$tmp"
+test -s library/src/moon.pkg
+test -s library/src/cmd/main/moon.pkg
+test ! -e library/moon.pkg
+test ! -e library/cmd
+cmp library/README.mbt.md library/src/README.mbt.md
 test -s library/examples/moutai/reports.csv
 test -s library/README.mbt.md
 test -s library/LICENSE

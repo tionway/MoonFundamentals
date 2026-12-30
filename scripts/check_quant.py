@@ -140,7 +140,7 @@ def main():
         write_inputs(folder, grouped)
         out = folder / "result"
         subprocess.run([
-            "moon", "run", "cmd/main", "--target", "native", "--", "reconstruct",
+            "moon", "run", "src/cmd/main", "--target", "native", "--", "reconstruct",
             "--reports", str(folder / "reports.csv"), "--queries", str(folder / "queries.csv"),
             "--out", str(out), "--strict",
         ], cwd=ROOT, check=True)

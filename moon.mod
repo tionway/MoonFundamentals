@@ -2,6 +2,8 @@ name = "tionway/moonfundamentals"
 
 version = "0.1.0"
 
+source = "src"
+
 readme = "README.mbt.md"
 
 repository = "https://github.com/tionway/MoonFundamentals"

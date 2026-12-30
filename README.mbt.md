@@ -6,7 +6,7 @@
 
 例如，查询易事特的 **2023 年第三季度扣非归母净利润**，用原半年报和三季报可得 **101,477,554.74 元**。到 2024 年两份更正稿披露后，重算同一季度得到 **129,809,545.57 元**。这两次计算的目标季度相同，研究截点不同。[查看原始披露、修订稿与验算表](examples/SOURCES.md)
 
-[数据格式和诊断码](docs/contract.md) · [公开 API](pkg.generated.mbti) · [测试与复现](docs/verification.md) · [Apache-2.0](LICENSE)
+[数据格式和诊断码](docs/contract.md) · [公开 API](src/pkg.generated.mbti) · [测试与复现](docs/verification.md) · [Apache-2.0](LICENSE)
 
 ## 三分钟复现
 
@@ -22,7 +22,7 @@ cd MoonFundamentals
 ```sh
 moon version --all
 moon test --target native
-moon run cmd/main --target native -- reconstruct \
+moon run src/cmd/main --target native -- reconstruct \
   --reports examples/east/reports.csv \
   --queries examples/east/queries.csv \
   --out east-result --strict
@@ -42,12 +42,12 @@ cat east-result/evidence.csv
 ### 另两个离线场景
 
 ```sh
-moon run cmd/main --target native -- reconstruct \
+moon run src/cmd/main --target native -- reconstruct \
   --reports examples/moutai/reports.csv \
   --queries examples/moutai/queries.csv \
   --out moutai-result --strict
 
-moon run cmd/main --target native -- reconstruct \
+moon run src/cmd/main --target native -- reconstruct \
   --reports examples/replay/reports.csv \
   --queries examples/replay/queries.csv \
   --out replay-result
@@ -105,6 +105,16 @@ sales,DEMO,2024Q2,2024-08-01T15:30:00+08:00,strict,revenue,QUARTER
 | 0 | 已导出。未设置 `--strict` 时也应查看诊断表 |
 | 1 | 设置了 `--strict` 且至少一项拒算。四份文件仍会保留 |
 | 2 | 参数、文件、编码或结构错误。本次不会发布结果目录 |
+
+## 源码布局
+
+| 路径 | 职责 |
+|---|---|
+| [src/](src/) | 单个核心包 `tionway/moonfundamentals`，包含所有计算逻辑、公开接口与包内测试 |
+| [src/cmd/main/](src/cmd/main/) | 独立的 Native 命令行包 `tionway/moonfundamentals/cmd/main`，负责参数和文件 I/O |
+| [examples/](examples/) · [tests/](tests/) · [scripts/](scripts/) | 演示数据、集成测试和研究对照脚本 |
+
+[moon.mod](moon.mod) 将 `src/` 设为源码根目录。包的导入名保持不变。从旧版源码升级时，请把运行命令中的目录改成 `src/cmd/main`。可执行文件的参数、输出文件和退出码保持不变。
 
 ## 在 MoonBit 中调用
 

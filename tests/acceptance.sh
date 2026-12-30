@@ -5,6 +5,13 @@ cd "$(dirname "$0")/.."
 export LC_ALL=C
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+# A successful moon test exit alone does not catch missing documentation tests.
+cmp README.mbt.md src/README.mbt.md
+moon test --target native --outline > "$tmp/outline"
+if [ "$(grep -c ' README[.]mbt[.]md:' "$tmp/outline")" -lt 2 ]; then
+  echo "Expected both README tests in the core package" >&2
+  exit 1
+fi
 moon build --target native --release --deny-warn
 bin=_build/native/release/build/cmd/main/main.exe
 "$bin" --help >/dev/null
